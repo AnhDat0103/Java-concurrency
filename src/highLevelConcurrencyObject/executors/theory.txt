@@ -1,0 +1,17 @@
+Trong gói java.util.concurrent ta định nghĩa 2 executor interface:
++ Executor: interface đơn giản nhất, nó hỗ trợ việc thực thi các tác vụ không đồng bộ.
++ ExecutorService: interface mở rộng của Executor, cung cấp các phương thức để quản lý vòng đời của các tác vụ và executor.
++ ScheduleExecutorService: một interface mở rộng của ExecutorService cho phép lập lịch các tác vụ để thực thi trong tương lai hoặc theo chu kỳ.
+--------------------------------------------------------------
+
+I. Executor interface
+- Phương thức chính:
+  + void execute(Runnable command): Phương thức này nhận một đối tượng Runnable và thực thi nó trong một luồng riêng biệt.
+- Ví dụ sử dụng Executor:
+```java
+Executor executor = Executors.newSingleThreadExecutor();
+executor.execute(() -> {
+    System.out.println("Task is running in a separate thread");
+});
+```
+--------------------------------------------------------------
