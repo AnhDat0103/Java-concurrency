@@ -1,0 +1,25 @@
+Trong môi trường đa luồng, đồng bộ hóa là một khía cạnh quan trọng để đảm bảo rằng
+các luồng hoạt động một cách nhất quán và không gây ra xung đột khi truy cập
+các tài nguyên chia sẻ. Dưới đây là một số khái niệm cơ bản về đồng bộ hóa trong lập
+trình đa luồng:
+1. Khóa (Locks): Khóa là một cơ chế để kiểm soát truy cập vào tài nguyên chia sẻ.
+    Khi một luồng giữ khóa, các luồng khác phải chờ cho đến khi khóa được giải phóng
+    trước khi có thể truy cập tài nguyên đó.
+2. Semaphores: Semaphore là một biến đếm được sử dụng để kiểm soát số lượng luồng
+    có thể truy cập một tài nguyên cụ thể cùng một lúc. Semaphores có thể được sử dụng
+    để giới hạn số lượng kết nối đến một cơ sở dữ liệu hoặc để quản lý tài nguyên hệ thống.
+3. Monitors: Monitor là một cấu trúc cao cấp hơn so với khóa, cung cấp một cách
+    để đồng bộ hóa truy cập vào các tài nguyên chia sẻ thông qua việc sử dụng
+    các phương thức đồng bộ hóa bên trong lớp.
+4. Condition Variables: Biến điều kiện được sử dụng để cho phép các luồng chờ
+    cho đến khi một điều kiện cụ thể được thỏa mãn. Chúng thường được sử dụng kết hợp
+    với khóa để quản lý trạng thái của tài nguyên chia sẻ.
+5. Deadlocks: Deadlock xảy ra khi hai hoặc nhiều luồng chờ nhau để giải phóng tài nguyên,
+    dẫn đến tình trạng không thể tiếp tục thực thi. Để tránh deadlock, các lập trình viên
+    cần thiết kế hệ thống đồng bộ hóa một cách cẩn thận.
+6. Starvation: Starvation xảy ra khi một luồng không bao giờ có cơ hội truy cập tài nguyên
+    do các luồng khác liên tục chiếm dụng tài nguyên đó. Điều này có thể được giải quyết bằng cách sử dụng
+    các thuật toán lập lịch công bằng.
+7. Read-Write Locks: Đây là một loại khóa đặc biệt cho phép nhiều luồng đọc tài nguyên cùng một lúc,
+    nhưng chỉ cho phép một luồng ghi tài nguyên tại một thời điểm. Điều này giúp cải thiện hiệu suất trong các tình huống mà tài nguyên chủ yếu được đọc.
+Hiểu và áp dụng các khái niệm đồng bộ hóa một cách hiệu quả là rất quan trọng để xây dựng các ứng dụng đa luồng ổn định và hiệu quả.

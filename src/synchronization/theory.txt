@@ -1,0 +1,15 @@
+Ta sẽ sử dụng synchronization để đảm bảo rằng các luồng hoạt động một cách nhất quán.
+- Thread Interface: miêu tả cách phát sinh lỗi khi nhiều luồng cùng truy cập một tài nguyên chia sẻ.
+- Memory Consistency Errors: miêu tả các lỗi phát sinh do các luồng không đồng bộ hóa truy cập bộ nhớ chia sẻ.
+- Synchronized Method: miêu tả cách sử dụng các phương thức đồng bộ hóa để kiểm soát truy cập tài nguyên chia sẻ.
+- Implicit Lock and Synchronization: miêu tả cách sử dụng khóa ngầm định để đồng bộ hóa truy cập tài nguyên chia sẻ.
+- Atomic Access: miêu tả cách đảm bảo rằng các thao tác trên tài nguyên chia sẻ được thực hiện một cách nguyên tử.
+
+**** Intrinsic Lock ****
+- Hay còn được gọi là monitor lock. Là cơ chế khoá mặc định của Java , được gắn liền với mỗi đối tượng trong Java.
+- Mỗi đối tượng trong Java đều có một khoá nội tại (intrinsic lock).
+- Khi một luồng muốn truy cập một phương thức đồng bộ hoá (synchronized method
+    hoặc synchronized block), nó phải sở hữu khoá nội tại của đối tượng đó.
+- Nếu khoá đã bị một luồng khác giữ, luồng hiện tại sẽ bị chặn (blocked) cho đến khi khoá được giải phóng.
+- Khi một luồng hoàn thành việc thực thi phương thức đồng bộ hoá, nó sẽ
+    tự động giải phóng khoá nội tại.
